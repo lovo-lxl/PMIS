@@ -306,7 +306,7 @@ const commercialList = Mock.mock({
       'area|30-300': 1,
       'rent|2000-50000': 1,
       'status|0-2': 0,
-      contractEnd: () => Mock.Random.date('2026-06-01', '2028-12-31').toISOString().slice(0, 10),
+      contractEnd: () => Mock.Random.date('yyyy-MM-dd'),
       createTime: '@datetime',
     },
   ],

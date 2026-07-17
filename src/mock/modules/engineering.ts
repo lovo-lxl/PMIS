@@ -33,7 +33,8 @@ Mock.mock(/\/api\/engineering\/inspections(?:\?.*)?$/, 'get', (options: { url: s
   const status = url.searchParams.get('status') || ''
   let filtered = inspectionList
   if (area) filtered = filtered.filter((p: { area: string }) => p.area === area)
-  if (status !== '') filtered = filtered.filter((p: { status: number }) => p.status === parseInt(status))
+  if (status !== '')
+    filtered = filtered.filter((p: { status: number }) => p.status === parseInt(status))
   return mockPageResult(filtered, page, pageSize)
 })
 
@@ -88,22 +89,30 @@ Mock.mock(/\/api\/engineering\/repairs(?:\?.*)?$/, 'get', (options: { url: strin
       (p: { repairNo: string; ownerName: string }) =>
         p.repairNo.includes(keyword) || p.ownerName.includes(keyword),
     )
-  if (category !== '') filtered = filtered.filter((p: { category: number }) => p.category === parseInt(category))
-  if (status !== '') filtered = filtered.filter((p: { status: number }) => p.status === parseInt(status))
+  if (category !== '')
+    filtered = filtered.filter((p: { category: number }) => p.category === parseInt(category))
+  if (status !== '')
+    filtered = filtered.filter((p: { status: number }) => p.status === parseInt(status))
   return mockPageResult(filtered, page, pageSize)
 })
 
-Mock.mock(/\/api\/engineering\/repairs\/\d+\/dispatch/, 'put', (options: { url: string; body: string }) => {
-  const id = parseInt(options.url.match(/\/api\/engineering\/repairs\/(\d+)\/dispatch/)?.[1] || '0')
-  const body = JSON.parse(options.body)
-  const item = repairList.find((p: { id: number }) => p.id === id)
-  if (item) {
-    item.status = 1
-    item.assignee = body.assignee || ''
-    return mockSuccess(item, '派单成功')
-  }
-  return mockSuccess(null, '操作成功')
-})
+Mock.mock(
+  /\/api\/engineering\/repairs\/\d+\/dispatch/,
+  'put',
+  (options: { url: string; body: string }) => {
+    const id = parseInt(
+      options.url.match(/\/api\/engineering\/repairs\/(\d+)\/dispatch/)?.[1] || '0',
+    )
+    const body = JSON.parse(options.body)
+    const item = repairList.find((p: { id: number }) => p.id === id)
+    if (item) {
+      item.status = 1
+      item.assignee = body.assignee || ''
+      return mockSuccess(item, '派单成功')
+    }
+    return mockSuccess(null, '操作成功')
+  },
+)
 
 Mock.mock(/\/api\/engineering\/repairs\/\d+\/complete/, 'put', (options: { url: string }) => {
   const id = parseInt(options.url.match(/\/api\/engineering\/repairs\/(\d+)\/complete/)?.[1] || '0')
@@ -158,7 +167,8 @@ Mock.mock(/\/api\/engineering\/equipment(?:\?.*)?$/, 'get', (options: { url: str
         p.name.includes(keyword) || p.equipNo.includes(keyword),
     )
   if (category) filtered = filtered.filter((p: { category: string }) => p.category === category)
-  if (status !== '') filtered = filtered.filter((p: { status: number }) => p.status === parseInt(status))
+  if (status !== '')
+    filtered = filtered.filter((p: { status: number }) => p.status === parseInt(status))
   return mockPageResult(filtered, page, pageSize)
 })
 
@@ -211,10 +221,18 @@ const meterList = Mock.mock({
 }).list
 
 // 计算 usage 和 amount
-meterList.forEach((item: { lastReading: number; currentReading: number; usage: number; unitPrice: number; amount: number }) => {
-  item.usage = item.currentReading - item.lastReading
-  item.amount = parseFloat((item.usage * item.unitPrice).toFixed(2))
-})
+meterList.forEach(
+  (item: {
+    lastReading: number
+    currentReading: number
+    usage: number
+    unitPrice: number
+    amount: number
+  }) => {
+    item.usage = item.currentReading - item.lastReading
+    item.amount = parseFloat((item.usage * item.unitPrice).toFixed(2))
+  },
+)
 
 Mock.mock(/\/api\/engineering\/meters(?:\?.*)?$/, 'get', (options: { url: string }) => {
   const url = new URL(options.url, 'http://localhost')
@@ -224,7 +242,8 @@ Mock.mock(/\/api\/engineering\/meters(?:\?.*)?$/, 'get', (options: { url: string
   const meterType = url.searchParams.get('meterType') || ''
   let filtered = meterList
   if (roomNo) filtered = filtered.filter((p: { roomNo: string }) => p.roomNo.includes(roomNo))
-  if (meterType !== '') filtered = filtered.filter((p: { meterType: number }) => p.meterType === parseInt(meterType))
+  if (meterType !== '')
+    filtered = filtered.filter((p: { meterType: number }) => p.meterType === parseInt(meterType))
   return mockPageResult(filtered, page, pageSize)
 })
 
@@ -297,7 +316,8 @@ Mock.mock(/\/api\/engineering\/reminders(?:\?.*)?$/, 'get', (options: { url: str
   if (keyword)
     filtered = filtered.filter((p: { equipName: string }) => p.equipName.includes(keyword))
   if (category) filtered = filtered.filter((p: { category: string }) => p.category === category)
-  if (status !== '') filtered = filtered.filter((p: { status: number }) => p.status === parseInt(status))
+  if (status !== '')
+    filtered = filtered.filter((p: { status: number }) => p.status === parseInt(status))
   return mockPageResult(filtered, page, pageSize)
 })
 
@@ -318,7 +338,9 @@ Mock.mock('/api/engineering/reminders', 'post', (options: { body: string }) => {
 })
 
 Mock.mock(/\/api\/engineering\/reminders\/\d+\/complete/, 'put', (options: { url: string }) => {
-  const id = parseInt(options.url.match(/\/api\/engineering\/reminders\/(\d+)\/complete/)?.[1] || '0')
+  const id = parseInt(
+    options.url.match(/\/api\/engineering\/reminders\/(\d+)\/complete/)?.[1] || '0',
+  )
   const item = reminderList.find((p: { id: number }) => p.id === id)
   if (item) {
     item.lastDate = new Date().toISOString().slice(0, 10)
@@ -362,7 +384,8 @@ Mock.mock(/\/api\/engineering\/dailies(?:\?.*)?$/, 'get', (options: { url: strin
   const department = url.searchParams.get('department') || ''
   let filtered = dailyList
   if (keyword) filtered = filtered.filter((p: { title: string }) => p.title.includes(keyword))
-  if (department) filtered = filtered.filter((p: { department: string }) => p.department === department)
+  if (department)
+    filtered = filtered.filter((p: { department: string }) => p.department === department)
   return mockPageResult(filtered, page, pageSize)
 })
 

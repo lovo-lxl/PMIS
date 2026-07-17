@@ -65,7 +65,11 @@ const columns = [
   { prop: 'roomNo', label: '房号', width: '90' },
   { label: '费用类型', width: '90', slot: 'feeType' },
   { prop: 'period', label: '所属周期', width: '100' },
-  { label: '应收金额', width: '100', formatter: (r: BillingRecord) => `¥${r.receivable.toFixed(2)}` },
+  {
+    label: '应收金额',
+    width: '100',
+    formatter: (r: BillingRecord) => `¥${r.receivable.toFixed(2)}`,
+  },
   { label: '实收金额', width: '100', formatter: (r: BillingRecord) => `¥${r.received.toFixed(2)}` },
   { label: '状态', width: '90', slot: 'status' },
   { label: '缴费日期', width: '110', slot: 'payDate' },
@@ -130,7 +134,9 @@ function handleEdit(row: BillingRecord) {
 }
 
 async function handleDelete(row: BillingRecord) {
-  await ElMessageBox.confirm(`确定删除「${row.ownerName}」的收费记录吗？`, '提示', { type: 'warning' })
+  await ElMessageBox.confirm(`确定删除「${row.ownerName}」的收费记录吗？`, '提示', {
+    type: 'warning',
+  })
   await del(`/billing/records/${row.id}`)
   ElMessage.success('删除成功')
   fetchList()
@@ -154,7 +160,9 @@ async function handleSubmit() {
 
 // 催缴
 async function handleRemind(row: BillingRecord) {
-  await ElMessageBox.confirm(`确定向「${row.ownerName}」发送催缴通知吗？`, '提示', { type: 'warning' })
+  await ElMessageBox.confirm(`确定向「${row.ownerName}」发送催缴通知吗？`, '提示', {
+    type: 'warning',
+  })
   await post(`/billing/records/${row.id}/remind`)
   ElMessage.success('催缴通知已发送')
 }
@@ -230,9 +238,7 @@ onMounted(() => {
         <el-card shadow="never">
           <div class="stat-item">
             <div class="stat-label">收费率</div>
-            <div class="stat-value" style="color: var(--el-color-primary)">
-              {{ stats.rate }}%
-            </div>
+            <div class="stat-value" style="color: var(--el-color-primary)">{{ stats.rate }}%</div>
           </div>
         </el-card>
       </el-col>
@@ -255,7 +261,12 @@ onMounted(() => {
         style="width: 120px"
         @change="fetchList"
       >
-        <el-option v-for="f in feeTypeOptions" :key="f.value" :label="f.label" :value="String(f.value)" />
+        <el-option
+          v-for="f in feeTypeOptions"
+          :key="f.value"
+          :label="f.label"
+          :value="String(f.value)"
+        />
       </el-select>
       <el-select
         v-model="filterStatus"
@@ -278,11 +289,23 @@ onMounted(() => {
       :loading="loading"
       :page="page"
       :page-size="pageSize"
-      @update:page="(p: number) => { page = p; fetchList() }"
-      @update:page-size="(s: number) => { pageSize = s; fetchList() }"
+      @update:page="
+        (p: number) => {
+          page = p
+          fetchList()
+        }
+      "
+      @update:page-size="
+        (s: number) => {
+          pageSize = s
+          fetchList()
+        }
+      "
     >
       <template #feeType="{ row }">
-        <el-tag size="small">{{ feeTypeOptions.find((f) => f.value === row.feeType)?.label }}</el-tag>
+        <el-tag size="small">{{
+          feeTypeOptions.find((f) => f.value === row.feeType)?.label
+        }}</el-tag>
       </template>
       <template #status="{ row }">
         <el-tag :type="statusTypeMap[row.status] as any" size="small">
@@ -299,7 +322,8 @@ onMounted(() => {
           type="warning"
           :disabled="row.status === 0"
           @click="handleRemind(row)"
-        >催缴</el-button>
+          >催缴</el-button
+        >
         <el-button size="small" type="danger" @click="handleDelete(row)">删除</el-button>
       </template>
     </PageTable>
@@ -333,7 +357,12 @@ onMounted(() => {
           <el-col :span="12">
             <el-form-item label="费用类型" prop="feeType">
               <el-select v-model="form.feeType" style="width: 100%">
-                <el-option v-for="f in feeTypeOptions" :key="f.value" :label="f.label" :value="f.value" />
+                <el-option
+                  v-for="f in feeTypeOptions"
+                  :key="f.value"
+                  :label="f.label"
+                  :value="f.value"
+                />
               </el-select>
             </el-form-item>
           </el-col>
@@ -346,17 +375,32 @@ onMounted(() => {
         <el-row :gutter="16">
           <el-col :span="12">
             <el-form-item label="应收金额" prop="receivable">
-              <el-input-number v-model="form.receivable" :min="0" :precision="2" style="width: 100%" />
+              <el-input-number
+                v-model="form.receivable"
+                :min="0"
+                :precision="2"
+                style="width: 100%"
+              />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="实收金额">
-              <el-input-number v-model="form.received" :min="0" :precision="2" style="width: 100%" />
+              <el-input-number
+                v-model="form.received"
+                :min="0"
+                :precision="2"
+                style="width: 100%"
+              />
             </el-form-item>
           </el-col>
         </el-row>
         <el-form-item label="缴费日期">
-          <el-date-picker v-model="form.payDate" type="date" value-format="YYYY-MM-DD" style="width: 100%" />
+          <el-date-picker
+            v-model="form.payDate"
+            type="date"
+            value-format="YYYY-MM-DD"
+            style="width: 100%"
+          />
         </el-form-item>
       </el-form>
       <template #footer>

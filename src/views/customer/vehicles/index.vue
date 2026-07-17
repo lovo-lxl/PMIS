@@ -145,7 +145,10 @@ onMounted(fetchData)
 
 <template>
   <div class="page-container">
-    <div class="page-header" style="display: flex; justify-content: space-between; align-items: center">
+    <div
+      class="page-header"
+      style="display: flex; justify-content: space-between; align-items: center"
+    >
       <h2 style="margin: 0">车辆信息</h2>
       <el-button type="primary" @click="handleAdd">
         <el-icon><Plus /></el-icon> 新增车辆
@@ -168,7 +171,12 @@ onMounted(fetchData)
         style="width: 120px"
         @change="fetchData"
       >
-        <el-option v-for="item in vehicleTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
+        <el-option
+          v-for="item in vehicleTypeOptions"
+          :key="item.value"
+          :label="item.label"
+          :value="item.value"
+        />
       </el-select>
       <el-button type="primary" @click="fetchData">查询</el-button>
     </div>
@@ -180,14 +188,27 @@ onMounted(fetchData)
       :loading="loading"
       :page="page"
       :page-size="pageSize"
-      @update:page="(p: number) => { page = p; fetchData() }"
-      @update:page-size="(s: number) => { pageSize = s; fetchData() }"
+      @update:page="
+        (p: number) => {
+          page = p
+          fetchData()
+        }
+      "
+      @update:page-size="
+        (s: number) => {
+          pageSize = s
+          fetchData()
+        }
+      "
     >
       <template #vehicleType="{ row }">
         {{ ['轿车', 'SUV', '货车', '新能源', '其他'][row.vehicleType] }}
       </template>
       <template #rentStatus="{ row }">
-        <el-tag :type="row.rentStatus === 0 ? 'success' : row.rentStatus === 1 ? 'danger' : 'info'" size="small">
+        <el-tag
+          :type="row.rentStatus === 0 ? 'success' : row.rentStatus === 1 ? 'danger' : 'info'"
+          size="small"
+        >
           {{ ['已缴费', '未缴费', '无需月租'][row.rentStatus] }}
         </el-tag>
       </template>
@@ -237,7 +258,12 @@ onMounted(fetchData)
           <el-col :span="12">
             <el-form-item label="车辆类型">
               <el-select v-model="form.vehicleType" style="width: 100%">
-                <el-option v-for="item in vehicleTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
+                <el-option
+                  v-for="item in vehicleTypeOptions"
+                  :key="item.value"
+                  :label="item.label"
+                  :value="item.value"
+                />
               </el-select>
             </el-form-item>
           </el-col>
@@ -251,13 +277,23 @@ onMounted(fetchData)
           <el-col :span="12">
             <el-form-item label="月租状态">
               <el-select v-model="form.rentStatus" style="width: 100%">
-                <el-option v-for="item in rentStatusOptions" :key="item.value" :label="item.label" :value="item.value" />
+                <el-option
+                  v-for="item in rentStatusOptions"
+                  :key="item.value"
+                  :label="item.label"
+                  :value="item.value"
+                />
               </el-select>
             </el-form-item>
           </el-col>
         </el-row>
         <el-form-item label="到期日期">
-          <el-date-picker v-model="form.expireDate" type="date" value-format="YYYY-MM-DD" style="width: 100%" />
+          <el-date-picker
+            v-model="form.expireDate"
+            type="date"
+            value-format="YYYY-MM-DD"
+            style="width: 100%"
+          />
         </el-form-item>
       </el-form>
       <template #footer>

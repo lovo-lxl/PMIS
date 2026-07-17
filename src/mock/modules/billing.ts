@@ -4,10 +4,28 @@
 import Mock from 'mockjs'
 import { mockSuccess, mockPageResult } from '../helpers'
 
-const feeTypeNames = ['物业费', '水费', '电费', '停车费', '其他']
-const rooms = ['A-101', 'A-102', 'A-201', 'A-202', 'B-101', 'B-102', 'B-201', 'B-202',
-  'C-101', 'C-102', 'C-201', 'C-202', 'A-301', 'A-302', 'B-301', 'B-302',
-  'C-301', 'C-302', 'A-401', 'B-401']
+const rooms = [
+  'A-101',
+  'A-102',
+  'A-201',
+  'A-202',
+  'B-101',
+  'B-102',
+  'B-201',
+  'B-202',
+  'C-101',
+  'C-102',
+  'C-201',
+  'C-202',
+  'A-301',
+  'A-302',
+  'B-301',
+  'B-302',
+  'C-301',
+  'C-302',
+  'A-401',
+  'B-401',
+]
 
 /** 生成初始收费记录 */
 const recordList: BillingRecord[] = Mock.mock({
@@ -72,9 +90,8 @@ Mock.mock('/api/billing/stats', 'get', () => {
   const debtTotal = recordList
     .filter((r: BillingRecord) => r.status !== 0)
     .reduce((s: number, r: BillingRecord) => s + (r.receivable - r.received), 0)
-  const rate = monthReceivable > 0
-    ? parseFloat(((monthReceived / monthReceivable) * 100).toFixed(1))
-    : 100
+  const rate =
+    monthReceivable > 0 ? parseFloat(((monthReceived / monthReceivable) * 100).toFixed(1)) : 100
   return mockSuccess({ monthReceivable, monthReceived, debtTotal, rate })
 })
 

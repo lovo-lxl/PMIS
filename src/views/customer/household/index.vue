@@ -129,7 +129,10 @@ onMounted(fetchData)
 
 <template>
   <div class="page-container">
-    <div class="page-header" style="display: flex; justify-content: space-between; align-items: center">
+    <div
+      class="page-header"
+      style="display: flex; justify-content: space-between; align-items: center"
+    >
       <h2 style="margin: 0">一户一档</h2>
       <el-button type="primary" @click="handleAdd">
         <el-icon><Plus /></el-icon> 新增档案
@@ -161,21 +164,35 @@ onMounted(fetchData)
         style="width: 120px"
         @change="fetchData"
       >
-        <el-option v-for="item in statusOptions" :key="item.value" :label="item.label" :value="item.value" />
+        <el-option
+          v-for="item in statusOptions"
+          :key="item.value"
+          :label="item.label"
+          :value="item.value"
+        />
       </el-select>
       <el-button type="primary" @click="fetchData">查询</el-button>
     </div>
 
-    <div v-loading="loading" style="background: #fff; padding: 20px; border-radius: 4px; min-height: 400px">
+    <div
+      v-loading="loading"
+      style="background: #fff; padding: 20px; border-radius: 4px; min-height: 400px"
+    >
       <el-row :gutter="20">
         <el-col v-for="item in householdList" :key="item.id" :span="6" style="margin-bottom: 20px">
           <el-card shadow="hover" style="cursor: pointer" @click="handleCardClick(item)">
             <div style="display: flex; justify-content: space-between; align-items: flex-start">
               <div>
-                <div style="font-size: 18px; font-weight: 600; color: #303133">{{ item.roomNo }}</div>
-                <div style="font-size: 13px; color: #909399; margin-top: 4px">{{ item.layout }} · {{ item.area }}㎡</div>
+                <div style="font-size: 18px; font-weight: 600; color: #303133">
+                  {{ item.roomNo }}
+                </div>
+                <div style="font-size: 13px; color: #909399; margin-top: 4px">
+                  {{ item.layout }} · {{ item.area }}㎡
+                </div>
               </div>
-              <el-tag :type="statusType(item.status)" size="small">{{ statusText(item.status) }}</el-tag>
+              <el-tag :type="statusType(item.status)" size="small">{{
+                statusText(item.status)
+              }}</el-tag>
             </div>
             <el-divider style="margin: 12px 0" />
             <div style="font-size: 14px; color: #606266">
@@ -266,13 +283,23 @@ onMounted(fetchData)
           <el-col :span="12">
             <el-form-item label="入住状态">
               <el-select v-model="form.status" style="width: 100%">
-                <el-option v-for="item in statusOptions" :key="item.value" :label="item.label" :value="item.value" />
+                <el-option
+                  v-for="item in statusOptions"
+                  :key="item.value"
+                  :label="item.label"
+                  :value="item.value"
+                />
               </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="入住日期">
-              <el-date-picker v-model="form.moveInDate" type="date" value-format="YYYY-MM-DD" style="width: 100%" />
+              <el-date-picker
+                v-model="form.moveInDate"
+                type="date"
+                value-format="YYYY-MM-DD"
+                style="width: 100%"
+              />
             </el-form-item>
           </el-col>
         </el-row>
@@ -295,15 +322,25 @@ onMounted(fetchData)
           <el-descriptions-item label="业主">{{ detailData.ownerName }}</el-descriptions-item>
           <el-descriptions-item label="业主电话">{{ detailData.ownerPhone }}</el-descriptions-item>
           <el-descriptions-item label="入住状态">
-            <el-tag :type="statusType(detailData.status)" size="small">{{ statusText(detailData.status) }}</el-tag>
+            <el-tag :type="statusType(detailData.status)" size="small">{{
+              statusText(detailData.status)
+            }}</el-tag>
           </el-descriptions-item>
           <el-descriptions-item label="入住日期">{{ detailData.moveInDate }}</el-descriptions-item>
-          <el-descriptions-item label="家庭成员数">{{ detailData.memberCount }}人</el-descriptions-item>
+          <el-descriptions-item label="家庭成员数"
+            >{{ detailData.memberCount }}人</el-descriptions-item
+          >
           <el-descriptions-item label="创建时间">{{ detailData.createTime }}</el-descriptions-item>
         </el-descriptions>
 
         <h4 style="margin: 0 0 12px 0">家庭成员</h4>
-        <el-table :data="detailData.members" border stripe size="small" style="width: 100%; margin-bottom: 20px">
+        <el-table
+          :data="detailData.members"
+          border
+          stripe
+          size="small"
+          style="width: 100%; margin-bottom: 20px"
+        >
           <el-table-column prop="name" label="姓名" width="100" />
           <el-table-column prop="relation" label="关系" width="80" />
           <el-table-column prop="phone" label="手机号" width="140" />

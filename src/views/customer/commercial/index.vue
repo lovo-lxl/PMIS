@@ -138,16 +138,16 @@ async function handleSubmit() {
 
 function handleExport() {
   const exportData = commercialList.value.map((r) => ({
-    '商铺编号': r.shopNo,
-    '商铺名称': r.shopName,
-    '商户名称': r.merchantName,
-    '联系人': r.contact,
-    '联系电话': r.phone,
-    '业态': r.category,
-    '面积': r.area + '㎡',
-    '租金': r.rent + '元/月',
-    '状态': ['营业中', '停业', '空置'][r.status],
-    '合同到期日': r.contractEnd,
+    商铺编号: r.shopNo,
+    商铺名称: r.shopName,
+    商户名称: r.merchantName,
+    联系人: r.contact,
+    联系电话: r.phone,
+    业态: r.category,
+    面积: r.area + '㎡',
+    租金: r.rent + '元/月',
+    状态: ['营业中', '停业', '空置'][r.status],
+    合同到期日: r.contractEnd,
   }))
   const ws = XLSX.utils.json_to_sheet(exportData)
   const wb = XLSX.utils.book_new()
@@ -170,7 +170,10 @@ onMounted(fetchData)
 
 <template>
   <div class="page-container">
-    <div class="page-header" style="display: flex; justify-content: space-between; align-items: center">
+    <div
+      class="page-header"
+      style="display: flex; justify-content: space-between; align-items: center"
+    >
       <h2 style="margin: 0">商户管理</h2>
       <div style="display: flex; gap: 8px">
         <el-button @click="handleExport">导出 Excel</el-button>
@@ -219,11 +222,24 @@ onMounted(fetchData)
       :loading="loading"
       :page="page"
       :page-size="pageSize"
-      @update:page="(p: number) => { page = p; fetchData() }"
-      @update:page-size="(s: number) => { pageSize = s; fetchData() }"
+      @update:page="
+        (p: number) => {
+          page = p
+          fetchData()
+        }
+      "
+      @update:page-size="
+        (s: number) => {
+          pageSize = s
+          fetchData()
+        }
+      "
     >
       <template #status="{ row }">
-        <el-tag :type="row.status === 0 ? 'success' : row.status === 1 ? 'danger' : 'info'" size="small">
+        <el-tag
+          :type="row.status === 0 ? 'success' : row.status === 1 ? 'danger' : 'info'"
+          size="small"
+        >
           {{ ['营业中', '停业', '空置'][row.status] }}
         </el-tag>
       </template>
@@ -303,7 +319,12 @@ onMounted(fetchData)
           </el-col>
           <el-col :span="12">
             <el-form-item label="合同到期日">
-              <el-date-picker v-model="form.contractEnd" type="date" value-format="YYYY-MM-DD" style="width: 100%" />
+              <el-date-picker
+                v-model="form.contractEnd"
+                type="date"
+                value-format="YYYY-MM-DD"
+                style="width: 100%"
+              />
             </el-form-item>
           </el-col>
         </el-row>
@@ -325,12 +346,19 @@ onMounted(fetchData)
         <el-descriptions-item label="面积">{{ detailData.area }}㎡</el-descriptions-item>
         <el-descriptions-item label="租金">¥{{ detailData.rent }}/月</el-descriptions-item>
         <el-descriptions-item label="状态">
-          <el-tag :type="detailData.status === 0 ? 'success' : detailData.status === 1 ? 'danger' : 'info'" size="small">
+          <el-tag
+            :type="
+              detailData.status === 0 ? 'success' : detailData.status === 1 ? 'danger' : 'info'
+            "
+            size="small"
+          >
             {{ ['营业中', '停业', '空置'][detailData.status] }}
           </el-tag>
         </el-descriptions-item>
         <el-descriptions-item label="合同到期日">{{ detailData.contractEnd }}</el-descriptions-item>
-        <el-descriptions-item label="创建时间" :span="2">{{ detailData.createTime }}</el-descriptions-item>
+        <el-descriptions-item label="创建时间" :span="2">{{
+          detailData.createTime
+        }}</el-descriptions-item>
       </el-descriptions>
     </el-dialog>
   </div>

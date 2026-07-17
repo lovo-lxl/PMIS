@@ -69,7 +69,11 @@ const columns = [
   { prop: 'unit', label: '单位', width: '60' },
   { label: '库存数量', width: '90', slot: 'quantity' },
   { label: '单价', width: '90', formatter: (r: InventoryItem) => `¥${r.price.toFixed(2)}` },
-  { label: '库存金额', width: '100', formatter: (r: InventoryItem) => `¥${r.totalPrice.toFixed(2)}` },
+  {
+    label: '库存金额',
+    width: '100',
+    formatter: (r: InventoryItem) => `¥${r.totalPrice.toFixed(2)}`,
+  },
   { prop: 'warningThreshold', label: '预警阈值', width: '90' },
   { label: '状态', width: '80', slot: 'status' },
   { label: '操作', width: '300', slot: 'actions', fixed: 'right' as const },
@@ -102,7 +106,14 @@ async function fetchList() {
 function handleAdd() {
   editingId.value = null
   dialogTitle.value = '新增物资'
-  Object.assign(form, { name: '', category: '', spec: '', unit: '', price: 0, warningThreshold: 10 })
+  Object.assign(form, {
+    name: '',
+    category: '',
+    spec: '',
+    unit: '',
+    price: 0,
+    warningThreshold: 10,
+  })
   dialogVisible.value = true
 }
 
@@ -211,7 +222,9 @@ onMounted(() => {
         <el-card shadow="never">
           <div class="stat-item">
             <div class="stat-label">低库存预警数</div>
-            <div class="stat-value" style="color: var(--el-color-danger)">{{ stats.lowStockCount }}</div>
+            <div class="stat-value" style="color: var(--el-color-danger)">
+              {{ stats.lowStockCount }}
+            </div>
           </div>
         </el-card>
       </el-col>
@@ -257,14 +270,26 @@ onMounted(() => {
       :loading="loading"
       :page="page"
       :page-size="pageSize"
-      @update:page="(p: number) => { page = p; fetchList() }"
-      @update:page-size="(s: number) => { pageSize = s; fetchList() }"
+      @update:page="
+        (p: number) => {
+          page = p
+          fetchList()
+        }
+      "
+      @update:page-size="
+        (s: number) => {
+          pageSize = s
+          fetchList()
+        }
+      "
     >
       <template #category="{ row }">
         <el-tag size="small">{{ row.category }}</el-tag>
       </template>
       <template #quantity="{ row }">
-        <span :style="isLowStock(row) ? { color: 'var(--el-color-danger)', fontWeight: 'bold' } : {}">
+        <span
+          :style="isLowStock(row) ? { color: 'var(--el-color-danger)', fontWeight: 'bold' } : {}"
+        >
           {{ row.quantity }}
         </span>
       </template>
@@ -276,11 +301,9 @@ onMounted(() => {
       <template #actions="{ row }">
         <el-button size="small" type="primary" @click="handleEdit(row)">编辑</el-button>
         <el-button size="small" @click="handleStockIn(row)">入库</el-button>
-        <el-button
-          size="small"
-          :disabled="row.quantity === 0"
-          @click="handleStockOut(row)"
-        >出库</el-button>
+        <el-button size="small" :disabled="row.quantity === 0" @click="handleStockOut(row)"
+          >出库</el-button
+        >
         <el-button size="small" type="danger" @click="handleDelete(row)">删除</el-button>
       </template>
     </PageTable>
@@ -345,7 +368,11 @@ onMounted(() => {
     </el-dialog>
 
     <!-- 入库/出库弹窗 -->
-    <el-dialog v-model="stockDialogVisible" :title="stockDialogType === 'in' ? '入库' : '出库'" width="420px">
+    <el-dialog
+      v-model="stockDialogVisible"
+      :title="stockDialogType === 'in' ? '入库' : '出库'"
+      width="420px"
+    >
       <el-form ref="stockFormRef" :model="stockForm" label-width="80px">
         <el-form-item
           label="数量"
