@@ -151,9 +151,26 @@ export const businessRoutes: RouteRecordRaw[] = [
   },
   {
     path: '/security',
-    name: 'Security',
-    component: () => import('@/views/security/index.vue'),
-    meta: { title: '秩序管理' },
+    redirect: '/security/patrol',
+    meta: { title: '秩序管理', hidden: true },
+  },
+  {
+    path: '/security/patrol',
+    name: 'SecurityPatrol',
+    component: () => import('@/views/security/patrol/index.vue'),
+    meta: { title: '巡逻记录' },
+  },
+  {
+    path: '/security/equipment',
+    name: 'SecurityEquipment',
+    component: () => import('@/views/security/equipment/index.vue'),
+    meta: { title: '消控设备档案' },
+  },
+  {
+    path: '/security/daily',
+    name: 'SecurityDaily',
+    component: () => import('@/views/security/daily/index.vue'),
+    meta: { title: '秩序日报' },
   },
   {
     path: '/training',
